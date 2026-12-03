@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pollos Liam, el mejor pollo de Colquencha.">
+  <title>Pollos Liam</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+  <header>
+    <h1>Pollos Liam</h1>
+    <p>El mejor pollo de Colquencha</p>
+    <p id="aviso-stock"></p>
+    <button id="menu-toggle" aria-expanded="false" aria-controls="menu-movil" class="btn-menu-movil">
+      ☰ Menú
+    </button>
+    <nav id="menu-movil">
+      <ul>
+        <li><a href="#productos">Nuestro menú</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="#pedido">Hacer pedido</a></li>
+        <li><a href="#ubicacion">Ubicación de la tienda</a></li> 
+        <li><a href="panel.html">Panel del dueño</a></li>
+        <!--<li><a href="#preferencias">Preferencias</a></li>  -->
+        <li><a href="#contacto">Contacto y dirección</a></li>
+      </ul>
+    </nav>
+    <div class="controles-header">
+      <button type="button" id="tema-toggle" aria-pressed="false">Modo oscuro</button>
+      <button type="button" id="olvidar">Reestablecer</button>
+    </div>
+  </header>
+  <div class="encabezado-principal">
+    <img src="tienda.jpeg" alt="Logo de Pollos Liam" class="logo-header" width="1000" height="800">
+  </div>
+
+  <main>
+    <section id="productos">
+      <h2 class="titulo-desplegable">
+        <button type="button" class="boton-desplegable" aria-expanded="true" aria-controls="contenido-productos">
+          Productos y menú
+        </button>
+      </h2>
+      <div id="contenido-productos">
+      <h3>Nuestro menú</h3>
+      <div class="control-orden">
+        <label for="orden">Ordenar productos por:</label>
+        <select id="orden" aria-describedby="estado-prefs">
+          <option value="nombre">Nombre (A-Z)</option>
+          <option value="precio">Precio (menor a mayor)</option>
+        </select>
+      </div>
+      <p id="estado-prefs" role="status" aria-live="polite"></p>
+
+      <!-- Controles para el buscador y filtros gestionados por eventos.js -->
+      <div class="controles" role="search">
+        <label for="buscador" class="visualmente-oculto">Buscar producto</label>
+        <input type="search" id="buscador" placeholder="Buscar producto...">
+
+        <div id="filtros">
+          <button type="button" data-categoria="todos" class="activo">Todos</button>
+          <button type="button" data-categoria="combos">Combos</button>
+          <button type="button" data-categoria="platos">Platos</button>
+          <button type="button" data-categoria="porciones">Porciones</button>
+          <button type="button" data-categoria="bebidas">Bebidas</button>
+        </div>
+      </div>
+
+      <p id="estado-catalogo" role="status" aria-live="polite"></p>
+      <button type="button" id="reintentar-catalogo" hidden>Reintentar carga del menú</button>
+      <p id="resultado" aria-live="polite"></p>
+
+      <div class="productos-carrusel" id="productos-carrusel" role="region"
+        aria-roledescription="carrusel" aria-label="Productos del menú">
+        <button type="button" class="productos-carrusel-flecha productos-carrusel-anterior"
+          id="producto-anterior" aria-label="Ver producto anterior" aria-controls="lista-productos">
+          &#10094;
+        </button>
+        <div id="lista-productos" tabindex="0" aria-label="Productos del menú"></div>
+        <button type="button" class="productos-carrusel-flecha productos-carrusel-siguiente"
+          id="producto-siguiente" aria-label="Ver siguiente producto" aria-controls="lista-productos">
+          &#10095;
+        </button>
+        <div id="productos-dots" class="productos-carrusel-dots" role="group"
+          aria-label="Elegir producto"></div>
+      </div>
+      <button type="button" id="galeria-toggle" class="boton-galeria" aria-expanded="false"
+        aria-controls="galeria-productos">Galería</button>
+      <figure id="galeria-productos" hidden>
+        <img src="broaster.jpeg" alt="Platos de pollo de Pollos Liam" width="600" height="400">
+        <img src="spiedo.jpeg" alt="Más platos de pollo de Pollos Liam" width="600" height="400">
+        <img src="cocaquina.jpeg" alt="Gaseosas" width="600" height="400">
+        <figcaption>Pollitos en el mejor momento del día.</figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section id="pedido">
+      <h2 class="titulo-desplegable">
+        <button type="button" class="boton-desplegable" aria-expanded="true" aria-controls="contenido-pedido">
+          Hacer un pedido
+        </button>
+      </h2>
+      <div id="contenido-pedido">
+      <form action="pedidos.php" method="post">
+        <fieldset>
+          <legend>Tus datos</legend>
+          <p>
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+          </p>
+          <p>
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel" pattern="[0-9]{7,8}"
+              title="7 u 8 dígitos, sin espacios">
+          </p>
+          <p>
+            <label for="ubicacion-entrega">Ubicación o referencia de entrega</label>
+            <input type="text" id="ubicacion-entrega" name="ubicacion" autocomplete="street-address">
+          </p>
+        </fieldset>
+        <fieldset>
+          <legend>Tu pedido</legend>
+          <p>
+            <label for="producto">Producto</label>
+            <select id="producto" name="producto" required>
+              <option value="">Elige uno</option>
+              <option value="broaster">Combo broaster</option>
+              <option value="spiedo">Spiedo mixto</option>
+              <option value="milanesa">Milanesa</option>
+              <option value="Alitas de pollo">Alitas de pollo</option>
+            </select>
+          </p>
+          <p>
+            <label for="cantidad">Cantidad</label>
+            <input type="number" id="cantidad" name="cantidad" min="1" max="10" value="1" required>
+          </p>
+          <p id="detalle-menu-contenedor" hidden>
+            <label for="detalle-menu">Detalle del menú armado</label>
+            <textarea id="detalle-menu" name="detalleMenu" rows="4" readonly></textarea>
+          </p>
+          <p>
+            <label for="fecha">Fecha de entrega</label>
+            <input type="date" id="fecha" name="fecha" required>
+          </p>
+          <p>
+            <label for="hora">Hora de entrega</label>
+            <input type="time" id="hora" name="hora" min="12:00" max="20:29"
+              title="Elige una hora entre las 12:00 y las 20:29." required>
+          </p>
+          <p>
+            <label for="notas">Alguna indicación</label>
+            <textarea id="notas" name="notas" rows="3"></textarea>
+          </p>
+          <p>
+            <input type="checkbox" id="terminos" name="terminos" required>
+            <label for="terminos">Acepto que el pedido se confirma por teléfono</label>
+          </p>
+        </fieldset>
+        <button type="submit">Enviar pedido</button>
+      </form>
+      <p id="estado-pedido" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="tablero-zona" aria-labelledby="titulo-tablero">
+      <h2 id="titulo-tablero" class="titulo-desplegable">
+        <button type="button" class="boton-desplegable" aria-expanded="true" aria-controls="contenido-tablero">
+          Arma tu menú de Pollitos Liam
+        </button>
+      </h2>
+      <div id="contenido-tablero">
+      <p id="ayuda-tablero">
+        Agrega todas las unidades que quieras de los productos disponibles.
+        Usa el botón − para restar una unidad o Quitar para eliminar el producto
+        de Mi menú.
+      </p>
+
+      <div id="tablero" aria-describedby="ayuda-tablero">
+        <div class="columna">
+          <h3>Menú de Pollitos Liam</h3>
+          <ul id="lista-menu-pollitos" class="lista-menu"></ul>
+        </div>
+        <div class="columna">
+          <h3>Mi menú</h3>
+          <ul id="lista-mi-menu" class="lista-menu"></ul>
+          <p id="total-mi-menu" class="total"></p>
+        </div>
+      </div>
+
+      <button type="button" id="pedir-menu" disabled>Pedir este menú</button>
+      <p id="estado-menu-cliente" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="ubicacion">
+      <h2 class="titulo-desplegable">
+        <button type="button" class="boton-desplegable" aria-expanded="true" aria-controls="contenido-ubicacion">
+          Ubicación de la sucursal
+        </button>
+      </h2>
+      <div id="contenido-ubicacion">
+      <div class="ubicacion-columnas">
+        <div class="ubicacion-sucursal">
+          <h2>Visítanos en Pollitos Liam</h2>
+          <p>¡Te esperamos para disfrutar nuestros platos!</p>
+          <div class="mapa">
+            <iframe
+              width="100%"
+              height="350"
+              src="https://maps.google.com/maps?q=-16.931113,-68.247621&z=18&output=embed"
+              title="Mapa de la sucursal de Pollitos Liam"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <p class="direccion-tienda">Pollitos Liam — Nuestra sucursal</p>
+          <a class="boton-ubicacion"
+            href="https://goo.gl/maps/AAuofR1QWnhJLzm59" target="_blank"
+            rel="noopener noreferrer">
+            Cómo llegar a nuestra tienda
+          </a>
+        </div>
+        <div class="ubicacion-cercania">
+          <h2>¿Estás cerca?</h2>
+          <img class="imagen-ubicacion" src="LOCAL%20.jpeg" alt="Fachada del local de Pollitos Liam"
+            width="1108" height="1242" loading="lazy">
+          <p>Calculamos la distancia hasta el local. Tu ubicación no sale de tu navegador.</p>
+          <button type="button" id="ubicarme">Calcular mi distancia</button>
+          <p id="estado-ubicacion" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      </div>
+    </section>
+     <!--<section id="preferencias" aria-labelledby="titulo-preferencias">
+      <h2 id="titulo-preferencias"></h2>
+      <p></p>
+    </section>-->
+
+    <section id="horarios">
+      <h2 class="titulo-desplegable">
+        <button type="button" class="boton-desplegable" aria-expanded="true" aria-controls="contenido-horarios">
+          Horarios de atención
+        </button>
+      </h2>
+      <div id="contenido-horarios">
+      <p>lunes a sabado</p>
+      <p>De 11:00 am a 21:00 pm</p>
+
+      <table>
+        <caption>Precios por combo y disponibilidad</caption>
+        <thead>
+          <tr>
+            <th scope="col">Combo</th>
+            <th scope="col">Disponible</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Broaster</td>
+            <td>lunes a sabado</td>
+          </tr>
+          <tr>
+            <td>Spiedo</td>
+            <td>lunes a sabado</td>
+          </tr>
+          <tr>
+            <td>Milanesa</td>
+            <td>mayormente fin de semana</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- Panel informativo: jquery-panel.js usa resaltar() sobre su h2 -->
+    <section id="panel">
+      <h2>Información del local</h2>
+      <p>Estamos ubicados en Av. La Paz, Colquencha. Atendemos de lunes a sabado de 11:00 a 21:00. ¡Te esperamos con el
+        mejor pollitooo...!!!</p>
+
+      <!-- Acordeón de preguntas frecuentes -->
+      <div id="acordeon">
+        <div class="item-acordeon">
+          <button class="titulo" aria-expanded="false">¿Hacen delivery a domicilio?</button>
+          <div class="cuerpo">
+            <p>Sí, hacemos delivery dentro de Colquencha sin costo adicional. Llama al 63050938 para coordinar tu entrega.</p>
+          </div>
+        </div>
+        <div class="item-acordeon">
+          <button class="titulo" aria-expanded="false">¿Qué formas de pago aceptan?</button>
+          <div class="cuerpo">
+            <p>Aceptamos efectivo y código QR (transferencia bancaria). Por el momento no trabajamos con tarjetas de crédito ni débito.</p>
+          </div>
+        </div>
+        <div class="item-acordeon">
+          <button class="titulo" aria-expanded="false">¿Con cuánto tiempo debo hacer mi pedido?</button>
+          <div class="cuerpo">
+            <p>Para pedidos de más de 7 platos, te pedimos reservar con al menos 24 horas de anticipación llamando al 63050938.</p>
+          </div>
+        </div>
+        <div class="item-acordeon">
+          <button class="titulo" aria-expanded="false">¿Cuáles son los combos disponibles?</button>
+          <div class="cuerpo">
+            <p>Ofrecemos Combo Broaster (Bs 17), Spiedo mixto (Bs 17) disponibles todos los días, y Milanesa (Bs 15) de lunes a viernes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avisos con aparición escalonada -->
+      <div class="avisos-bloque">
+        <button id="mostrar-avisos" type="button">Mostrar avisos</button>
+        <ul id="avisos">
+          <li>🔥 Promo viernes: combo broaster + refresco a solo Bs 20.</li>
+          <li>🐔 Nuevo en carta: alitas BBQ disponibles desde esta semana.</li>
+          <li>⏰ Feriados: atendemos en horario reducido de 12:00 a 18:00.</li>
+          <li>📦 Pedidos al por mayor con descuento especial. ¡Consulta!</li>
+        </ul>
+      </div>
+    </section>
+        <!-- <figure>
+          <img src="condorito.png"
+               srcset="condorito-300.png 300w,
+                       condorito.png 600w,
+                       condorito-900.png 900w"
+               sizes="(min-width: 60rem) 40rem, 100vw"
+               alt="Vitrina con panes recién horneados ordenados en bandejas"
+               width="600" height="400"
+               loading="lazy"
+               decoding="async">
+          <figcaption>La vitrina a primera hora de la mañana.</figcaption>
+        </figure>-->
+      </section>
+
+   
+
+  </main>
+  <aside>
+    <h2>¿Sabías que...?</h2>
+    <p>Por la compra de 3 platos y papas fritas extras, te regalamos una bebida.</p>
+  </aside>
+  <footer id="contacto">
+    <h2>Contacto</h2>
+    <address>
+      Av. La Paz <br>
+      Teléfono: 63050938
+    </address>
+    <p><small>&copy; 2026 Pollos Liam</small></p>
+  </footer>
+  <!-- 1. Librería jQuery (local) -->
+  <script src="jquery-min.js"></script>
+
+  <!-- 2. Scripts del proyecto con jQuery integrado completamente -->
+  <script src="app.js"></script>
+  <script src="funciones.js"></script>
+  <script src="datos.js"></script>
+  <script src="render.js"></script>
+  <script src="eventos.js"></script>
+  <script src="jquery-panel.js"></script>
+  <script src="jquery-comparado.js"></script>
+  <script src="preferencias.js"></script>
+  <script src="tablero.js"></script>
+  
+</body>
+
+</html>
